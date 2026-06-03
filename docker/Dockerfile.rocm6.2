@@ -1,0 +1,43 @@
+# ROCm-Infer Docker Image (ROCm 6.2 - MI300X Optimized)
+# Targets MI300X with CDNA3-specific optimizations
+
+FROM rocm/pytorch:rocm6.2_ubuntu22.04_py3.11_pytorch_2.5.0
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV ROCM_PATH=/opt/rocm
+ENV HIP_PATH=${ROCM_PATH}
+ENV PATH=${ROCM_PATH}/bin:${PATH}
+ENV LD_LIBRARY_PATH=${ROCM_PATH}/lib:${LD_LIBRARY_PATH}
+
+# MI300X specific optimizations
+ENV HSA_OVERRIDE_GFX_VERSION=11.0.0
+ENV GPU_MAX_HW_QUEUES=8
+ENV PYTORCH_TUNABLEOP_ENABLED=1
+ENV PYTORCH_TUNABLEOP_TUNING=1
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    wget \
+    curl \
+    vim \
+    htop \
+    tmux \
+    numactl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements first for caching
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy project
+COPY . .
+RUN pip install -e .
+
+# Default entrypoint
+ENTRYPOINT ["python", "-m", "rocm_infer.generate"]

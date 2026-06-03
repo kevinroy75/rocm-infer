@@ -1,0 +1,42 @@
+# ROCm-Infer Dependencies
+# Install PyTorch with ROCm support first:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm6.0
+
+# Core
+torch>=2.4.0
+transformers>=4.40.0
+tokenizers>=0.19.0
+accelerate>=0.30.0
+safetensors>=0.4.0
+
+# Quantization
+bitsandbytes>=0.43.0
+auto-gptq>=0.7.0
+autoawq>=0.2.0
+
+# ROCm utilities
+pyrsmi>=1.0.0        # AMD SMI Python bindings
+triton>=2.3.0        # Triton compiler for HIP kernels
+
+# Serving
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pydantic>=2.0.0
+
+# Profiling & monitoring
+py3nvml>=0.2.7
+psutil>=5.9.0
+
+# Development
+pytest>=8.0.0
+black>=24.0.0
+ruff>=0.4.0
+mypy>=1.9.0
+
+# Optional: vision models
+pillow>=10.0.0
+torchvision>=0.19.0
+
+# Optional: audio models
+torchaudio>=2.4.0
+soundfile>=0.12.0
